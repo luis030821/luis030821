@@ -2,6 +2,7 @@
 dist/
 
 # dev
+.astro/
 .cloudflare/
 .wrangler/
 .yarn/

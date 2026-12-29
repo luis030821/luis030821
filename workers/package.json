@@ -2,9 +2,11 @@
   "name": "frontend",
   "type": "module",
   "scripts": {
-    "dev": "cf dev",
-    "build": "cf build",
-    "deploy": "cf deploy",
+    "postinstall": "bun install --cwd frontend",
+    "frontend": "bun run --cwd frontend build",
+    "dev": "bun run frontend && cf dev",
+    "build": "bun run frontend && cf build",
+    "deploy": "bun run frontend && cf deploy",
     "typecheck": "cf workers types && tsc"
   },
   "dependencies": {

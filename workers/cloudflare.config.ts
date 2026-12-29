@@ -6,6 +6,7 @@ export default defineConfig({
     name: 'frontend',
     compatibilityDate: '2026-12-17',
     entrypoint,
+    domains: ['www.luisgarrido.it.com'],
     env: {
       // Declare bindings here with `import { bindings, defineConfig } from 'cf/config'`.
       // No options are needed for local development:

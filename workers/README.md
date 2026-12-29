@@ -7,6 +7,13 @@ npm run dev
 npm run deploy
 ```
 
+The site is an Astro project in `frontend/`, served as Workers static assets; Hono handles `/api`. `npm run dev` serves a built copy, so to edit the site with hot reload run:
+
+```txt
+cd frontend
+npm run dev
+```
+
 Bindings are declared in `cloudflare.config.ts`. To generate the `Env` type from it, run:
 
 ```txt
