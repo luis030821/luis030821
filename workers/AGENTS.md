@@ -2,7 +2,7 @@
 
 A [Hono](https://hono.dev) app on Cloudflare Workers. The Hono app is `src/index.ts` (default export); `cloudflare.config.ts` declares it as the Worker's entrypoint, and Vite (`@cloudflare/vite-plugin`) builds it.
 
-`frontend/` is a static [Astro](https://astro.build) site with its own `package.json` and lockfile. It builds to `frontend/dist`, which Vite uses as `publicDir`, so it ships as Workers static assets. Assets match before the Worker: put Hono routes under `/api`.
+`frontend/` is a static [Astro](https://astro.build) site with its own `package.json` and lockfile. It builds to `frontend/dist`, which Vite uses as `publicDir`, so it ships as Workers static assets. The Worker runs first (`runWorkerFirst`) to redirect the root domain to `www`, then falls through to `ASSETS`: put Hono routes under `/api`, above that catch-all.
 
 - Do not move Astro into the root `package.json` or add `workspaces`: `cf` runs the framework it detects, and refuses to run in a workspace root.
 - Use the `package.json` scripts, not `cf build` or `cf deploy` directly: those skip the Astro build and would ship a missing or stale site.
