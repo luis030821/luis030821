@@ -1,11 +1,145 @@
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Luis</title>
-  </head>
-  <body>
-    <h1>Hola, soy Luis</h1>
-  </body>
-</html>
+---
+import { getCollection } from 'astro:content'
+import banner from '../../../../banner/banner.webp'
+import still from '../../../../banner/banner-still.png'
+import { monthYear } from '../date'
+import Base from '../layouts/Base.astro'
+
+const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date)
+
+const openSource = [
+  ['react-scroll-video', 'https://www.npmjs.com/package/react-scroll-video', 'Reproduce un video a medida que el visitante hace scroll.'],
+  ['@llampukaq/realm', 'https://www.npmjs.com/package/@llampukaq/realm', 'Conecta apps de React con MongoDB Realm.'],
+  ['@llampukaq/icons', 'https://www.npmjs.com/package/@llampukaq/icons', 'Los iconos de Tabler en un solo componente de React.'],
+  ['react-cache-state', 'https://www.npmjs.com/package/react-cache-state', 'Añade una caché de datos compartida a apps de React.'],
+  ['Plantillas de Dokploy', 'https://github.com/Dokploy/templates/pull/791', 'Contribuí la plantilla para alojar Agent Zero en tu propio servidor.']
+]
+---
+<Base
+  title="Luis Garrido, ingeniero de software e infraestructura"
+  description="Blog de Luis Garrido: los productos que construyo y cómo están hechos por dentro."
+>
+  <header>
+    <div>
+      <h1>Luis Garrido</h1>
+      <p class="role">Ingeniero de software e infraestructura</p>
+      <p>
+        Construyo productos completos: las apps web, móviles y de escritorio que usa la gente, la API que hay detrás y la
+        infraestructura donde corren. Trabajo sobre todo con TypeScript en Cloudflare Workers, en{' '}
+        <a href="https://llampukaq.com">Llampukaq</a>, una empresa de software de Ecuador.
+      </p>
+      <p>Estoy abierto a ofertas de trabajo.</p>
+    </div>
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset={still.src} />
+      <img
+        src={banner.src}
+        width="640"
+        height="400"
+        alt="Diagrama: las apps web, móviles y de escritorio hablan con una API en el edge, que usa base de datos, almacenamiento y tiempo real."
+      />
+    </picture>
+  </header>
+
+  <section aria-labelledby="proyectos">
+    <h2 id="proyectos">Proyectos</h2>
+    <ul>
+      {
+        posts.map(({ id, data }) => (
+          <li>
+            <time datetime={data.date.toISOString().slice(0, 7)}>{monthYear.format(data.date)}</time>
+            <div>
+              <h3>
+                <a href={`/blog/${id}/`}>{data.title}</a>
+              </h3>
+              <p>{data.description}</p>
+              <p class="stack">{data.stack.join(', ')}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="codigo-abierto">
+    <h2 id="codigo-abierto">Código abierto</h2>
+    <ul>
+      {
+        openSource.map(([name, href, text]) => (
+          <li>
+            <a href={href}>{name}</a>
+            <p>{text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
+
+<style>
+  header {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 2rem 3rem;
+    align-items: center;
+  }
+  h1 {
+    font-size: clamp(2.75rem, 8vw, 4.25rem);
+    font-weight: 800;
+  }
+  .role {
+    margin-block: 0.75rem 1.5rem;
+    color: var(--accent);
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+  .role ~ p + p {
+    margin-top: 1rem;
+  }
+  /* The right half of the banner is the diagram; the left half repeats the name */
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 8 / 5;
+    object-fit: cover;
+    object-position: right;
+  }
+  section {
+    margin-top: 4.5rem;
+  }
+  h2 {
+    margin-bottom: 1rem;
+    font-size: 1.75rem;
+  }
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    gap: 0.25rem 1.5rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.375rem;
+  }
+  h3 a {
+    color: var(--text);
+    text-decoration-color: var(--line);
+  }
+  h3 a:hover {
+    color: var(--accent);
+  }
+  .stack {
+    margin-top: 0.5rem;
+  }
+  @media (max-width: 40rem) {
+    li {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

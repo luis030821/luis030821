@@ -14,6 +14,8 @@ cd frontend
 npm run dev
 ```
 
+To publish a post, add a Markdown file to `frontend/src/content/blog/`; the fields it needs are in `frontend/src/content.config.ts`, and its file name becomes the URL.
+
 Bindings are declared in `cloudflare.config.ts`. To generate the `Env` type from it, run:
 
 ```txt

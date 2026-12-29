@@ -1,0 +1,83 @@
+---
+import { Font } from 'astro:assets'
+import card from '../../../../banner/banner-still.png'
+
+const { title, description } = Astro.props
+const url = new URL(Astro.url.pathname, Astro.site)
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#07253D" />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><rect width='8' height='8' rx='2' fill='%2306B6D4'/></svg>" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL(card.src, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <Font cssVariable="--font-geist" preload />
+  </head>
+  <body>
+    <main><slot /></main>
+    <footer>
+      <a href="https://github.com/luis030821">GitHub</a>
+      <a href="https://www.npmjs.com/~luis030821">npm</a>
+      <a href="https://llampukaq.com">Llampukaq</a>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: dark;
+    --text: #e6f7fc;
+    --muted: #a3c6d6;
+    --line: #1f5878;
+    --accent: #67e8f9;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+  }
+  body {
+    max-width: 68rem;
+    margin-inline: auto;
+    padding: clamp(1.5rem, 5vw, 4rem) clamp(1.25rem, 5vw, 3rem);
+    background: #07253d;
+    color: var(--text);
+    font: 1.0625rem/1.65 var(--font-geist);
+  }
+  h1,
+  h2,
+  h3 {
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  a {
+    color: var(--accent);
+    text-underline-offset: 0.2em;
+  }
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+  time,
+  .stack {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  footer {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+</style>
