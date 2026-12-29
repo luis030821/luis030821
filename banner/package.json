@@ -1,0 +1,19 @@
+{
+  "name": "banner",
+  "packageManager": "pnpm@12.31.0",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.31.0",
+      "onFail": "download"
+    }
+  },
+  "private": true,
+  "scripts": {
+    "banner": "node banner.mjs"
+  },
+  "dependencies": {
+    "takumi-js": "^2.24.1"
+  },
+  "type": "module"
+}
